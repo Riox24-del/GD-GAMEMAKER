@@ -1,0 +1,30 @@
+/// @DnDAction : YoYo Games.Audio.Stop_All_Audio
+/// @DnDVersion : 1
+/// @DnDHash : 148059CF
+audio_stop_all();
+
+/// @DnDAction : YoYo Games.Instance Variables.Set_Lives
+/// @DnDVersion : 1
+/// @DnDHash : 1CFBE17C
+/// @DnDApplyTo : {obj_vidas}
+/// @DnDArgument : "lives" "-1"
+/// @DnDArgument : "lives_relative" "1"
+with(obj_vidas) {
+if(!variable_instance_exists(id, "__dnd_lives")) __dnd_lives = 0;
+__dnd_lives += real(-1);
+}
+
+/// @DnDAction : YoYo Games.Audio.Play_Audio
+/// @DnDVersion : 1.1
+/// @DnDHash : 3F354757
+/// @DnDArgument : "soundid" "dead_effect"
+/// @DnDArgument : "pitch" "1.0 "
+/// @DnDSaveInfo : "soundid" "dead_effect"
+audio_play_sound(dead_effect, 0, 0, 1.0, undefined, 1.0 );
+
+/// @DnDAction : YoYo Games.Instances.Change_Instance
+/// @DnDVersion : 1
+/// @DnDHash : 6F7E653A
+/// @DnDArgument : "objind" "Object334074"
+/// @DnDSaveInfo : "objind" "Object334074"
+instance_change(Object334074, true);
